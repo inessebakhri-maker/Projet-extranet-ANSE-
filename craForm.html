@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRA - Rapport d'activité mensuel</title>
+    <link rel="stylesheet" href="craForm.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">anse TECHNOLOGY</div>
+                    <div class="tagline">Solutions for Digital TV</div>
+                </div>
+                <div class="address">
+                    <p>1 place Jules Mazarin</p>
+                    <p>83000 TOULON</p>
+                </div>
+            </div>
+            <h1 class="title">Rapport d'activité mensuel</h1>
+            <p class="subtitle">A faxer le dernier jour du mois dûment complété / Envoyer un rapport prévisionnel le 24 du mois.</p>
+        </header>
+
+        <!-- Formulaire -->
+        <form id="craForm" class="cra-form">
+            
+            <!-- Section Info Générale -->
+            <div class="info-section">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Concepteur :</label>
+                        <input type="text" id="concepteur" name="concepteur" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mois :</label>
+                        <select id="mois" name="mois" required onchange="updateCalendar()">
+                            <option value="">Sélectionner...</option>
+                            <option value="0">Janvier</option>
+                            <option value="1">Février</option>
+                            <option value="2">Mars</option>
+                            <option value="3">Avril</option>
+                            <option value="4">Mai</option>
+                            <option value="5">Juin</option>
+                            <option value="6">Juillet</option>
+                            <option value="7">Août</option>
+                            <option value="8">Septembre</option>
+                            <option value="9">Octobre</option>
+                            <option value="10">Novembre</option>
+                            <option value="11">Décembre</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Année :</label>
+                        <select id="annee" name="annee" required onchange="updateCalendar()">
+                            <option value="2026">2026</option>
+                            <option value="2027">2027</option>
+                            <option value="2028">2028</option>
+                            <option value="2029">2029</option>
+                            <option value="2030">2030</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Société (client) :</label>
+                        <input type="text" id="societe" name="societe" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nom du projet :</label>
+                        <input type="text" id="projet" name="projet" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Chef de projet :</label>
+                        <input type="text" id="chefProjet" name="chefProjet">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group full-width">
+                        <label>Adresse :</label>
+                        <input type="text" id="adresse" name="adresse">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Calendrier -->
+            <div class="calendar-section">
+                <h3>Jours de présence - <span id="calendarTitle">Sélectionnez un mois</span></h3>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Généré dynamiquement par JS -->
+                </div>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <span class="box presence">X</span>
+                        <span>Présence</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="box maladie">M</span>
+                        <span>Maladie</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="box conges">C</span>
+                        <span>Congés</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="box weekend"></span>
+                        <span>Week-ends & jours fériés</span>
+                    </div>
+                </div>
+                
+                <div class="total-row">
+                    <label>Total jours travaillés :</label>
+                    <input type="number" id="totalJours" name="totalJours" readonly value="0">
+                </div>
+            </div>
+
+            <!-- Section Missions -->
+            <div class="text-section">
+                <label>Missions réalisées :</label>
+                <textarea id="missions" name="missions" rows="6" placeholder="Décrivez les missions réalisées ce mois..."></textarea>
+            </div>
+
+            <!-- Section Problèmes -->
+            <div class="text-section">
+                <label>Problèmes rencontrés :</label>
+                <textarea id="problemes" name="problemes" rows="4" placeholder="Décrivez les problèmes rencontrés..."></textarea>
+            </div>
+
+            <!-- Section Planning -->
+            <div class="text-section">
+                <label>Planning du mois suivant :</label>
+                <textarea id="planning" name="planning" rows="4" placeholder="Décrivez le planning prévu..."></textarea>
+            </div>
+
+            <!-- Section Visa -->
+            <div class="visa-section">
+                <div class="visa-box">
+                    <label>Date et Visa ANSE TECHNOLOGY :</label>
+                    <input type="date" id="dateAnse" name="dateAnse">
+                    <input type="text" id="visaAnse" name="visaAnse" placeholder="Signature">
+                </div>
+                <div class="visa-box">
+                    <label>Date et Visa Client :</label>
+                    <input type="date" id="dateClient" name="dateClient">
+                    <input type="text" id="visaClient" name="visaClient" placeholder="Signature">
+                </div>
+            </div>
+
+            <!-- Boutons -->
+            <div class="actions">
+                <button type="button" class="btn-preview" onclick="previewPDF()">
+                    👁️ Aperçu PDF
+                </button>
+                <button type="submit" class="btn-submit">
+                    💾 Enregistrer & Télécharger PDF
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Modal Aperçu -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closePreview()">&times;</span>
+            <h2>Aperçu du CRA</h2>
+            <div id="previewContainer"></div>
+            <div class="modal-actions">
+                <button onclick="closePreview()" class="btn-secondary">Fermer</button>
+                <button onclick="downloadPDF()" class="btn-primary">Télécharger PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="craForm.js"></script>
+</body>
+</html>

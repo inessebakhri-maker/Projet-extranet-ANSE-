@@ -1,0 +1,130 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "lcloman@anse-technology.com",
+      "password": "louna123",
+      "role": "admin",
+      "name": "Louna Cloman"
+    },
+    {
+      "id": 2,
+      "email": "houda.m@entreprise.fr",
+      "password": "user123",
+      "role": "employee",
+      "name": "Nour-El-Houda MERABET"
+    },
+    {
+      "id": 3,
+      "email": "eliphete.p@entreprise.fr",
+      "password": "user123",
+      "role": "employee",
+      "name": "Eliphete PIERRE"
+    },
+    {
+      "id": 4,
+      "email": "kai.y@entreprise.fr",
+      "password": "user123",
+      "role": "employee",
+      "name": "Kai YANG"
+    },
+    {
+      "id": 5,
+      "email": "valentin.h@entreprise.fr",
+      "password": "user123",
+      "role": "employee",
+      "name": "Valentin HEYRAUD"
+    },
+    {
+      "id": 6,
+      "email": "olivier.b@entreprise.fr",
+      "password": "user123",
+      "role": "employee",
+      "name": "Olivier BELTRA"
+    },
+    {
+      "id": 7,
+      "email": "jean.j@entreprise.fr",
+      "password": "user123",
+      "role": "employee",
+      "name": "Jean-Christophe JULIEN"
+    },
+    {
+      "id": 8,
+      "email": "marius.c@entreprise.fr",
+      "password": "user123",
+      "role": "employee",
+      "name": "Marius CATALIN-ZICHIL"
+    },
+    {
+      "id":9,
+      "email": "baptiste.l@entreprise.fr",
+      "password": "user123",
+      "role": "employee",
+      "name": "Baptiste LEQUEU"
+    },
+    {
+      "id":10,
+      "email": "ludovic.d@entreprise.fr",
+      "password": "user123",
+      "role": "employee",
+      "name": "Ludovic DELMAS"
+    },
+    {
+      "id": 11,
+      "email": "iyadh.c@entreprise.fr",
+      "password": "user123",
+      "role": "employee",
+      "name": "Iyadh CHOUCHANE"
+    },
+    {
+      "id": 12,
+      "email": "fabrice.m@entreprise.fr",
+      "password": "user123",
+      "role": "employee",
+      "name": "Fabrice MANUGUERRA"
+    },
+    {
+      "id": 13,
+      "email": "maxime.h@entreprise.fr",
+      "password": "user123",
+      "role": "employee",
+      "name": "Maxime HEYRAUD"
+    },
+    {
+      "id": 14,
+      "email": "emmanuel.a@entreprise.fr",
+      "password": "user123",
+      "role": "employee",
+      "name": "Emmanuel ARBEZ"
+    },
+    {
+      "id": 15,
+      "email": "romain.g@entreprise.fr",
+      "password": "user123",
+      "role": "employee",
+      "name": "Romain GAZELE"
+    },
+    {
+      "id": 16,
+      "email": "sylvie.q@entreprise.fr",
+      "password": "user123",
+      "role": "employee",
+      "name": "Sylvie QUILLIEN"
+    },
+    {
+      "id": 17,
+      "email": "ayoub.b@entreprise.fr",
+      "password": "user123",
+      "role": "employee",
+      "name": "Ayoub BEHNANE"
+    },
+    {
+      "id": 18,
+      "email": "mouhamadou.d@entreprise.fr",
+      "password": "user123",
+      "role": "employee",
+      "name": "Mouhamadou Moustapha DIENG"
+    }
+  ]
+}

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin RH - Dashboard</title>
+    <link rel="stylesheet" href="adminRH.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<base target="_blank">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Glass Header avec Logo -->
+        <header class="glass-header">
+            <div class="header-content">
+                <div class="brand">
+                    <!-- Logo ANSE Technology -->
+                    <div class="logo-container">
+                        <img src="cropped-unnamed-1.png" alt="ANSE Technology" class="logo-header">
+                    </div>
+                    
+                </div>
+                
+                <div class="header-actions">
+                    <button class="btn-glass btn-profile" onclick="showProfileModal()">
+                        <i class="fas fa-user"></i>
+                        <span id="adminName">Admin</span>
+                    </button>
+                    <button class="btn-glass btn-logout" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quick Navigation Chips avec Notifications -->
+        <nav class="nav-chips" id="navChips">
+            <button class="chip active" onclick="showSection('overview', this)">
+                <i class="fas fa-th-large"></i> Vue d'ensemble
+            </button>
+            <button class="chip" onclick="showSection('employees', this)" id="chipEmployees">
+                <i class="fas fa-users"></i> Employés
+                <span class="chip-badge" id="badgeEmployees">0</span>
+            </button>
+            <button class="chip" onclick="showSection('leaves', this)" id="chipLeaves">
+                <i class="fas fa-calendar-check"></i> Congés
+                <span class="chip-badge" id="badgeLeaves">0</span>
+            </button>
+            <button class="chip" onclick="showSection('cra', this)" id="chipCRA">
+                <i class="fas fa-chart-line"></i> CRA
+                <span class="chip-badge" id="badgeCRA">0</span>
+            </button>
+            <button class="chip" onclick="showSection('messaging', this)" id="chipMessaging">
+                <i class="fas fa-comments"></i> Messagerie
+                <span class="chip-badge" id="badgeMessaging">0</span>
+            </button>
+        </nav>
+
+        <!-- SECTIONS -->
+
+        <!-- Section Vue d'ensemble - Dashboard Navigation -->
+        <div id="section-overview" class="section-content active">
+            <div class="dashboard-welcome">
+                <h2>Bienvenue sur votre espace Admin RH</h2>
+                <p>Sélectionnez une section pour commencer</p>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-card" onclick="showSection('employees', document.getElementById('chipEmployees'))">
+                    <div class="dashboard-icon" style="background: #32dad7;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Employés</h3>
+                    <p>Gérer les employés, ajouter ou supprimer</p>
+                    <span class="dashboard-badge" id="dashBadgeEmployees">0</span>
+                </div>
+                
+                <div class="dashboard-card" onclick="showSection('leaves', document.getElementById('chipLeaves'))">
+                    <div class="dashboard-icon" style="background: #32dad7;">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Congés</h3>
+                    <p>Valider ou refuser les demandes</p>
+                    <span class="dashboard-badge" id="dashBadgeLeaves">0</span>
+                </div>
+                
+                <div class="dashboard-card" onclick="showSection('cra', document.getElementById('chipCRA'))">
+                    <div class="dashboard-icon" style="background: #32dad7;">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>CRA</h3>
+                    <p>Consulter les rapports d'activité</p>
+                    <span class="dashboard-badge" id="dashBadgeCRA">0</span>
+                </div>
+                
+                <div class="dashboard-card" onclick="showSection('messaging', document.getElementById('chipMessaging'))">
+                    <div class="dashboard-icon" style="background: #32dad7;">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Messagerie</h3>
+                    <p>Discuter avec les employés</p>
+                    <span class="dashboard-badge" id="dashBadgeMessaging">0</span>
+                </div>
+            </div>
+            
+            <!-- Résumé rapide -->
+            <div class="quick-summary">
+                <h4><i class="fas fa-bolt"></i> Actions rapides</h4>
+                <div class="quick-actions-row">
+                    <button class="btn-quick" onclick="showSection('employees', document.getElementById('chipEmployees')); showAddEmployeeModal();">
+                        <i class="fas fa-user-plus"></i> Nouvel employé
+                    </button>
+                    <button class="btn-quick btn-quick-highlight" onclick="showQuickUploadModal()">
+                        <i class="fas fa-cloud-upload-alt"></i> Déposer un document
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Employés -->
+        <div id="section-employees" class="section-content">
+            <div class="section-header-bar">
+                <h2><i class="fas fa-users"></i> Gestion des Employés</h2>
+                <button class="btn-primary" onclick="showAddEmployeeModal()">
+                    <i class="fas fa-plus"></i> Ajouter un employé
+                </button>
+            </div>
+            
+            <div class="employees-container">
+                <div class="employees-toolbar">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchEmployee" placeholder="Rechercher un employé..." onkeyup="filterEmployees()">
+                    </div>
+                    <div class="filter-group">
+                        <select id="filterDept" onchange="filterEmployees()">
+                            <option value="">Tous les départements</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="employees-grid" id="employeesGrid">
+                    <!-- Les employés seront injectés ici -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Congés -->
+        <div id="section-leaves" class="section-content">
+            <div class="section-header-bar">
+                <h2><i class="fas fa-calendar-check"></i> Gestion des Congés</h2>
+            </div>
+            
+            <div class="leaves-filters">
+                <div class="filter-group">
+                    <label>Mois :</label>
+                    <select id="leavesMonthFilter" onchange="loadLeavesList()">
+                        <option value="all">Tous les mois</option>
+                        <option value="0">Janvier</option>
+                        <option value="1">Février</option>
+                        <option value="2">Mars</option>
+                        <option value="3">Avril</option>
+                        <option value="4">Mai</option>
+                        <option value="5">Juin</option>
+                        <option value="6">Juillet</option>
+                        <option value="7">Août</option>
+                        <option value="8">Septembre</option>
+                        <option value="9">Octobre</option>
+                        <option value="10">Novembre</option>
+                        <option value="11">Décembre</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Statut :</label>
+                    <select id="leavesStatusFilter" onchange="loadLeavesList()">
+                        <option value="all">Tous</option>
+                        <option value="pending">À traiter</option>
+                        <option value="approved">Validés</option>
+                        <option value="rejected">Refusés</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="leaves-list-container" id="leavesListContainer">
+                <!-- Les congés seront injectés ici -->
+            </div>
+        </div>
+
+        <!-- Section CRA -->
+        <div id="section-cra" class="section-content">
+            <div class="section-header-bar">
+                <h2><i class="fas fa-chart-line"></i> Gestion des CRA</h2>
+            </div>
+            
+            <div class="cra-filters">
+                <div class="filter-group">
+                    <label>Mois :</label>
+                    <select id="craMonthFilter" onchange="loadCRAList()">
+                        <option value="all">Tous les mois</option>
+                        <option value="0">Janvier</option>
+                        <option value="1">Février</option>
+                        <option value="2">Mars</option>
+                        <option value="3">Avril</option>
+                        <option value="4">Mai</option>
+                        <option value="5">Juin</option>
+                        <option value="6">Juillet</option>
+                        <option value="7">Août</option>
+                        <option value="8">Septembre</option>
+                        <option value="9">Octobre</option>
+                        <option value="10">Novembre</option>
+                        <option value="11">Décembre</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Employé :</label>
+                    <select id="craEmployeeFilter" onchange="loadCRAList()">
+                        <option value="all">Tous les employés</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="cra-list-container" id="craListContainer">
+                <!-- Les CRA seront injectés ici -->
+            </div>
+        </div>
+
+        <!-- Section Messagerie -->
+        <div id="section-messaging" class="section-content">
+            <div class="section-header-bar">
+                <h2><i class="fas fa-comments"></i> Centre de Messagerie</h2>
+            </div>
+            
+            <div class="messaging-layout">
+                <div class="conversations-sidebar">
+                    <div class="conversations-header">
+                        <h3>Conversations</h3>
+                        <button class="btn-icon" onclick="refreshConversations()">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="conversations-list" id="conversationsList">
+                        <!-- Les conversations seront injectées ici -->
+                    </div>
+                </div>
+                
+                <div class="chat-area" id="chatArea">
+                    <div class="chat-placeholder">
+                        <i class="fas fa-comments"></i>
+                        <p>Sélectionnez une conversation pour commencer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- FIN container -->
+
+    <!-- Floating Action Button (FAB) - CORRIGÉ -->
+    <button class="fab" onclick="showQuickUploadModal()" title="Déposer un document">
+        <i class="fas fa-cloud-upload-alt"></i>
+    </button>
+
+    <!-- MODALS -->
+
+    <!-- Modal Profil -->
+    <div id="profileModal" class="modal glass-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-cog"></i> Mon Profil</h2>
+                <span class="close-modal" onclick="closeProfileModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="profile-display">
+                    <div class="profile-avatar-large" id="profileAvatar">LC</div>
+                    <h3 id="profileNameDisplay">Louna Cloman</h3>
+                    <p id="profileEmailDisplay">lcloman@anse-technology.com</p>
+                    <span class="role-badge">Administrateur</span>
+                </div>
+                
+                <form id="profileForm" style="margin-top: 25px;">
+                    <div class="form-group">
+                        <label>Nom complet</label>
+                        <input type="text" id="profileName" class="form-control" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="profileEmail" class="form-control" readonly>
+                    </div>
+                    
+                    <div class="password-section">
+                        <h4><i class="fas fa-lock"></i> Changer le mot de passe</h4>
+                        
+                        <div class="form-group">
+                            <label>Mot de passe actuel *</label>
+                            <input type="password" id="currentPassword" class="form-control" placeholder="••••••••">
+                        </div>
+                        <div class="form-group">
+                            <label>Nouveau mot de passe *</label>
+                            <input type="password" id="newPassword" class="form-control" placeholder="Min. 6 caractères">
+                        </div>
+                        <div class="form-group">
+                            <label>Confirmer le nouveau mot de passe *</label>
+                            <input type="password" id="confirmPassword" class="form-control" placeholder="••••••••">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeProfileModal()">Fermer</button>
+                <button class="btn-primary" onclick="saveProfile()">
+                    <i class="fas fa-save"></i> Enregistrer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ajouter Employé -->
+    <div id="addEmployeeModal" class="modal glass-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-plus"></i> Ajouter un employé</h2>
+                <span class="close-modal" onclick="closeAddEmployeeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addEmployeeForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nom complet *</label>
+                            <input type="text" id="newEmployeeName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" id="newEmployeeEmail" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Téléphone</label>
+                            <input type="tel" id="newEmployeePhone" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Poste *</label>
+                            <input type="text" id="newEmployeePoste" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Département *</label>
+                            <select id="newEmployeeDept" class="form-control" required>
+                                <option value="">Sélectionner...</option>
+                                <option value="Ressources Humaines">Ressources Humaines</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="Développement">Développement</option>
+                                <option value="Informatique">Informatique</option>
+                                <option value="Technique">Technique</option>
+                                <option value="Coaching">Coaching</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Salaire brut mensuel</label>
+                            <input type="number" id="newEmployeeSalary" class="form-control">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date d'entrée</label>
+                            <input type="date" id="newEmployeeDate" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Mot de passe temporaire *</label>
+                            <input type="text" id="newEmployeePassword" class="form-control" value="TempPass123!" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeAddEmployeeModal()">Annuler</button>
+                <button class="btn-primary" onclick="submitNewEmployee()">
+                    <i class="fas fa-save"></i> Créer l'employé
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Décision Congé -->
+    <div id="decisionModal" class="modal glass-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-gavel"></i> Décision sur la demande</h2>
+                <span class="close-modal" onclick="closeDecisionModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="decisionModalBody">
+                <!-- Contenu dynamique -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeDecisionModal()">Annuler</button>
+                <button class="btn-primary" onclick="submitDecision()">
+                    <i class="fas fa-check"></i> Valider la décision
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Dépôt Rapide de Document -->
+    <div id="quickUploadModal" class="modal glass-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-cloud-upload-alt"></i> Déposer un document</h2>
+                <span class="close-modal" onclick="closeQuickUploadModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="upload-steps">
+                    <div class="step-indicator">
+                        <span class="step active" id="step1">1</span>
+                        <div class="step-line"></div>
+                        <span class="step" id="step2">2</span>
+                        <div class="step-line"></div>
+                        <span class="step" id="step3">3</span>
+                    </div>
+                    
+                    <!-- Étape 1: Choisir l'employé -->
+                    <div class="upload-step" id="uploadStep1">
+                        <h4>Sélectionner un employé</h4>
+                        <div class="employee-search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="quickUploadEmployeeSearch" placeholder="Rechercher un employé..." onkeyup="filterQuickUploadEmployees()">
+                        </div>
+                        <div class="employee-select-list" id="quickUploadEmployeeList">
+                            <!-- Liste des employés injectée ici -->
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 2: Choisir le type de document -->
+                    <div class="upload-step hidden" id="uploadStep2">
+                        <h4>Type de document</h4>
+                        <div class="selected-employee-display" id="selectedEmployeeDisplay"></div>
+                        <div class="document-types-grid">
+                            <label class="doc-type-card">
+                                <input type="radio" name="quickDocType" value="contrat" checked>
+                                <i class="fas fa-file-contract"></i>
+                                <span>Contrat de travail</span>
+                            </label>
+                            <label class="doc-type-card">
+                                <input type="radio" name="quickDocType" value="avenant">
+                                <i class="fas fa-file-signature"></i>
+                                <span>Avenant</span>
+                            </label>
+                            <label class="doc-type-card">
+                                <input type="radio" name="quickDocType" value="attestation">
+                                <i class="fas fa-certificate"></i>
+                                <span>Attestation</span>
+                            </label>
+                            <label class="doc-type-card">
+                                <input type="radio" name="quickDocType" value="fiche_poste">
+                                <i class="fas fa-clipboard-list"></i>
+                                <span>Fiche de poste</span>
+                            </label>
+                            <label class="doc-type-card">
+                                <input type="radio" name="quickDocType" value="reglement">
+                                <i class="fas fa-book"></i>
+                                <span>Règlement intérieur</span>
+                            </label>
+                            <label class="doc-type-card">
+                                <input type="radio" name="quickDocType" value="autre">
+                                <i class="fas fa-file"></i>
+                                <span>Autre</span>
+                            </label>
+                        </div>
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label>Nom du document (optionnel)</label>
+                            <input type="text" id="quickDocName" class="form-control" placeholder="Ex: Contrat 2026 - CDI">
+                        </div>
+                    </div>
+                    
+                    <!-- Étape 3: Uploader le fichier -->
+                    <div class="upload-step hidden" id="uploadStep3">
+                        <h4>Déposer le fichier</h4>
+                        <div class="upload-summary">
+                            <p><strong>Employé :</strong> <span id="summaryEmployee">-</span></p>
+                            <p><strong>Type :</strong> <span id="summaryType">-</span></p>
+                            <p><strong>Document :</strong> <span id="summaryDocName">-</span></p>
+                        </div>
+                        <div class="upload-zone-large" onclick="document.getElementById('quickDocFile').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Cliquez ou glissez-déposez votre fichier ici</p>
+                            <span class="upload-formats">PDF, Word, Images (max 10 Mo)</span>
+                            <input type="file" id="quickDocFile" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" style="display: none;" onchange="handleQuickFileSelect(this)">
+                        </div>
+                        <div id="quickSelectedFile" class="selected-file-display"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="prevUploadStep()" id="btnPrev" style="display: none;">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </button>
+                <button class="btn-secondary" onclick="closeQuickUploadModal()">Annuler</button>
+                <button class="btn-primary" onclick="nextUploadStep()" id="btnNext">
+                    Suivant <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn-success" onclick="submitQuickUpload()" id="btnSubmit" style="display: none;">
+                    <i class="fas fa-upload"></i> Déposer le document
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="adminRH.js"></script>
+</body>
+</html>

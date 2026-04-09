@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche Employé - Admin RH</title>
+    <link rel="stylesheet" href="employeView.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<base target="_blank">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <button onclick="backToList()" class="btn-back">
+                        <i class="fas fa-arrow-left"></i> Retour
+                    </button>
+                    <div class="header-title">
+                        <h1>Fiche Employé</h1>
+                        <span class="breadcrumb">Admin RH > Gestion des employés > <span id="breadcrumbName">...</span></span>
+                    </div>
+                </div>
+                <div class="user-info">
+                    <div class="admin-profile">
+                        <span class="admin-avatar">👩‍💼</span>
+                        <span id="adminName"></span>
+                    </div>
+                    <button onclick="logout()" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Déconnexion
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <a href="adminRH.html" class="nav-tab">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+            <a href="#" class="nav-tab active">
+                <i class="fas fa-user"></i> Fiche Employé
+            </a>
+        </nav>
+
+        <!-- Loading State -->
+        <div id="loadingState" class="loading-state">
+            <div class="spinner"></div>
+            <p>Chargement des données...</p>
+        </div>
+
+        <!-- Contenu Principal -->
+        <div id="mainContent" class="hidden">
+            
+            <!-- En-tête Profil -->
+            <div class="profile-header">
+                <div class="profile-main">
+                    <div class="profile-avatar-large">
+                        <span id="employeeInitials"></span>
+                    </div>
+                    <div class="profile-title">
+                        <h2 id="employeeFullName"></h2>
+                        <p id="employeePoste" class="poste"></p>
+                        <div class="badges">
+                            <span id="employeeDept" class="dept-badge"></span>
+                            <span id="employeeId" class="id-badge"></span>
+                            <span id="employeeStatus" class="status-badge active">Actif</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn-danger" onclick="confirmDeleteEmployee()">
+                        <i class="fas fa-trash-alt"></i> Supprimer
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Rapides -->
+            <div class="stats-grid">
+                <div class="stat-card leaves">
+                    <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <div class="stat-info">
+                        <h3 id="statLeaves">0</h3>
+                        <p>Congés cette année</p>
+                    </div>
+                </div>
+                <div class="stat-card cra">
+                    <div class="stat-icon"><i class="fas fa-chart-bar"></i></div>
+                    <div class="stat-info">
+                        <h3 id="statCRA">0</h3>
+                        <p>CRA soumis</p>
+                    </div>
+                </div>
+                <div class="stat-card payroll">
+                    <div class="stat-icon"><i class="fas fa-money-bill-wave"></i></div>
+                    <div class="stat-info">
+                        <h3 id="statPayrolls">0</h3>
+                        <p>Fiches de paie</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layout 2 colonnes -->
+            <div class="content-layout">
+                
+                <!-- Colonne Gauche : Informations -->
+                <div class="left-column">
+                    
+                    <!-- Informations principales -->
+                    <div class="card card-editable">
+                        <div class="card-header">
+                            <h3><i class="fas fa-id-card"></i> Informations personnelles</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-row">
+                                <span class="label"><i class="fas fa-user"></i> Nom complet</span>
+                                <span id="infoName" class="value"></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label"><i class="fas fa-envelope"></i> Email</span>
+                                <span id="infoEmail" class="value"></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label"><i class="fas fa-phone"></i> Téléphone</span>
+                                <span id="infoPhone" class="value"></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label"><i class="fas fa-briefcase"></i> Poste</span>
+                                <span id="infoPoste" class="value"></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label"><i class="fas fa-building"></i> Département</span>
+                                <span id="infoDept" class="value"></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label"><i class="fas fa-euro-sign"></i> Salaire brut mensuel</span>
+                                <span id="infoSalaire" class="value salary"></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="label"><i class="fas fa-calendar"></i> Date d'entrée</span>
+                                <span id="infoEntryDate" class="value"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne Droite : Onglets -->
+                <div class="right-column">
+                    
+                  <!-- Onglets -->
+<div class="tabs">
+    <button class="tab-btn active" data-tab="leaves">
+        <i class="fas fa-calendar-alt"></i> Congés
+    </button>
+    <button class="tab-btn" data-tab="payrolls">
+        <i class="fas fa-money-bill"></i> Fiches de paie
+    </button>
+    <button class="tab-btn" data-tab="cra">
+        <i class="fas fa-chart-line"></i> CRA
+    </button>
+    <button class="tab-btn" data-tab="documents">
+        <i class="fas fa-folder-open"></i> Documents
+    </button>
+    <button class="tab-btn" data-tab="messages">
+        <i class="fas fa-comments"></i> Messages
+    </button>
+</div>
+
+                   <!-- Onglet Congés -->
+<div id="tab-leaves" class="tab-content active">
+    <div class="section">
+        <!-- SECTION DEMANDES EN ÉVIDENCE -->
+        <div class="section-header demandes-header">
+            <h4><i class="fas fa-list"></i> Demandes de congés</h4>
+            <div class="filters">
+                <select id="leavesYearFilter" onchange="updateLeavesCalendar()">
+                    <!-- Généré dynamiquement -->
+                </select>
+            </div>
+        </div>
+        <div id="employeeLeavesList" class="items-list demandes-list"></div>
+        
+        <!-- CALENDRIER MOIS PAR MOIS AVEC NAVIGATION -->
+        <div class="section-header" style="margin-top: 30px;">
+            <h4><i class="fas fa-calendar"></i> Calendrier mensuel</h4>
+        </div>
+        
+        <!-- Navigation du calendrier -->
+        <div class="calendar-navigation">
+            <button class="btn-nav-calendar" onclick="changeCalendarMonth(-1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <span id="currentCalendarMonth" class="calendar-month-title">Janvier 2026</span>
+            <button class="btn-nav-calendar" onclick="changeCalendarMonth(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        
+        <!-- Calendrier d'un seul mois -->
+        <div class="calendar-container single-month">
+            <div id="leavesCalendar" class="month-calendar-large"></div>
+        </div>
+        
+        <!-- Légende -->
+        <div class="calendar-legend">
+            <span class="legend-item"><span class="dot conge-paye"></span> Congé payé</span>
+            <span class="legend-item"><span class="dot conge-sans-solde"></span> Congé sans solde</span>
+            <span class="legend-item"><span class="dot rtt"></span> RTT</span>
+            <span class="legend-item"><span class="dot maladie"></span> Maladie</span>
+            <span class="legend-item"><span class="dot formation"></span> Formation</span>
+            <span class="legend-item"><span class="dot autre"></span> Autre</span>
+        </div>
+    </div>
+</div>
+                            
+                         
+                            
+                        
+                            
+                            
+
+                    <!-- Onglet Fiches de paie -->
+                    <div id="tab-payrolls" class="tab-content">
+                        <div class="section">
+                            <div class="section-header">
+                                <h4><i class="fas fa-money-bill-wave"></i> Fiches de paie</h4>
+                                <div class="filters">
+                                    <select id="payrollsYearFilter" onchange="updatePayrollsList()">
+                                        <!-- Généré dynamiquement -->
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="payrollsList" class="items-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- Onglet CRA -->
+                    <div id="tab-cra" class="tab-content">
+                        <div class="section">
+                            <div class="section-header">
+                                <h4><i class="fas fa-chart-line"></i> Comptes Rendus d'Activité</h4>
+                                <div class="filters">
+                                    <select id="craYearFilter" onchange="updateCRAList()">
+                                        <!-- Généré dynamiquement -->
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="craEmployeeList" class="items-list"></div>
+                        </div>
+                    </div>
+                    <!-- Onglet Documents -->
+<div id="tab-documents" class="tab-content">
+    <div class="section">
+        <!-- Documents déposés par l'admin (Contrat, Avenants) -->
+        <div class="documents-section">
+            <div class="section-header">
+                <h4><i class="fas fa-file-contract"></i> Documents administratifs</h4>
+                <button class="btn-primary" onclick="showUploadDocumentModal('admin')">
+                    <i class="fas fa-upload"></i> Déposer un document
+                </button>
+            </div>
+            <p class="section-description">Contrat de travail, avenants, attestations et autres documents administratifs</p>
+            <div id="adminDocumentsList" class="documents-grid"></div>
+        </div>
+        
+        <!-- Justificatifs déposés par l'employé -->
+        <div class="documents-section" style="margin-top: 30px;">
+            <div class="section-header">
+                <h4><i class="fas fa-file-alt"></i> Justificatifs de l'employé</h4>
+            </div>
+            <p class="section-description">Documents transmis par l'employé (certificats médicaux, justificatifs de congés, etc.)</p>
+            <div id="employeeDocumentsList" class="documents-grid"></div>
+        </div>
+    </div>
+</div>
+
+                    <!-- Onglet Messages -->
+                    <div id="tab-messages" class="tab-content">
+                        <div class="chat-container">
+                            <div class="chat-header">
+                                <span class="chat-title">
+                                    <i class="fas fa-comments"></i> 
+                                    Conversation avec <span id="chatEmployeeName"></span>
+                                </span>
+                            </div>
+                            <div id="chatMessages" class="chat-messages"></div>
+                            <div class="chat-input">
+                                <input type="text" id="messageInput" placeholder="Écrire un message..." onkeypress="handleEnterKey(event)">
+                                <button onclick="sendMessage()" class="btn-send">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Upload Document -->
+<div id="uploadDocumentModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-upload"></i> Déposer un document</h2>
+            <span class="close-modal" onclick="closeUploadDocumentModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Type de document :</label>
+                <select id="documentType" class="form-control">
+                    <option value="contrat">Contrat de travail</option>
+                    <option value="avenant">Avenant au contrat</option>
+                    <option value="attestation">Attestation</option>
+                    <option value="fiche_poste">Fiche de poste</option>
+                    <option value="reglement">Règlement intérieur</option>
+                    <option value="autre">Autre document</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Nom du document :</label>
+                <input type="text" id="documentName" class="form-control" placeholder="Ex: Contrat de travail 2026">
+            </div>
+            <div class="form-group">
+                <label>Fichier :</label>
+                <div class="upload-zone" onclick="document.getElementById('documentFile').click()">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Cliquez pour sélectionner un fichier</p>
+                    <span class="upload-hint">PDF, Word, Images acceptés (max 10Mo)</span>
+                    <input type="file" id="documentFile" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" style="display: none;" onchange="handleFileSelect(this)">
+                </div>
+                <div id="selectedFileName" class="selected-file"></div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeUploadDocumentModal()">Annuler</button>
+            <button class="btn-primary" onclick="uploadDocument()">
+                <i class="fas fa-upload"></i> Déposer
+            </button>
+        </div>
+    </div>
+</div>
+
+    <!-- Modal Confirmation Suppression -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" style="background: var(--danger); color: white;">
+                <h2><i class="fas fa-exclamation-triangle"></i> Confirmer la suppression</h2>
+                <span class="close-modal" onclick="closeDeleteModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Êtes-vous sûr de vouloir supprimer l'employé <strong id="deleteEmployeeName"></strong> ?</p>
+                <p style="color: var(--danger); margin-top: 15px;">
+                    <i class="fas fa-info-circle"></i> Cette action est irréversible.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeDeleteModal()">Annuler</button>
+                <button class="btn-danger" onclick="executeDeleteEmployee()">
+                    <i class="fas fa-trash-alt"></i> Supprimer définitivement
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="dataService.js"></script>
+    <script src="employeView.js"></script>
+</body>
+</html>

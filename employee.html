@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Employé</title>
+    <link rel="stylesheet" href="employee.css">
+    <!-- Font Awesome — identique à l'admin -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <base target="_blank">
+</head>
+<body>
+
+    <!-- =============================================
+         FOND ANIMÉ — identique à l'admin
+    ============================================= -->
+    <div class="animated-bg">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+    </div>
+
+    <div class="container">
+
+        <!-- =============================================
+             HEADER GLASS — identique à l'admin
+        ============================================= -->
+        <header class="glass-header">
+            <div class="header-content">
+
+                <div class="brand">
+                    <div class="logo-container">
+                        <img src="cropped-unnamed-1.png" alt="ANSE Technology" class="logo-header">
+                    </div>
+                </div>
+
+                <div class="header-center">
+                    <span class="employee-greeting">Bienvenue,&nbsp;<span id="employeeName" class="greeting-name"></span></span>
+                    <span id="employeePoste" class="greeting-poste"></span>
+                </div>
+
+                <div class="header-actions">
+                    <button class="btn-glass btn-profile" onclick="showSection('profile')">
+                        <i class="fas fa-user"></i>
+                        <span>Mon profil</span>
+                    </button>
+                    <button class="btn-glass btn-logout" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- =============================================
+             NAVIGATION CHIPS — identique à l'admin
+        ============================================= -->
+        <nav class="nav-chips">
+            <button class="chip active" data-section="overview" onclick="showSection('overview')">
+                <i class="fas fa-th-large"></i> Vue d'ensemble
+            </button>
+            <button class="chip" data-section="leaves" onclick="showSection('leaves')">
+                <i class="fas fa-calendar-check"></i> Mes congés
+                <span class="chip-badge" id="badgeLeaves">0</span>
+            </button>
+            <button class="chip" data-section="cra" onclick="showSection('cra')">
+                <i class="fas fa-chart-line"></i> Mes CRA
+            </button>
+            <button class="chip" data-section="payrolls" onclick="showSection('payrolls')">
+                <i class="fas fa-file-invoice-dollar"></i> Fiches de paie
+            </button>
+            <button class="chip" data-section="documents" onclick="showSection('documents')">
+                <i class="fas fa-folder-open"></i> Mes documents
+                <span class="chip-badge" id="documentBadge">0</span>
+            </button>
+            <button class="chip" data-section="messages" onclick="showSection('messages')">
+                <i class="fas fa-comments"></i> Messagerie
+                <span class="chip-badge" id="messageBadge">0</span>
+            </button>
+        </nav>
+
+
+        <!-- =============================================
+             SECTION VUE D'ENSEMBLE
+        ============================================= -->
+        <div id="overview-section" class="content-section active">
+
+            <div class="dashboard-welcome">
+                <h2>Bienvenue sur votre espace employé</h2>
+                <p>Sélectionnez une section pour commencer</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card" onclick="showSection('leaves')">
+                    <div class="dashboard-icon" style="background:#32dad7;">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Mes congés</h3>
+                    <p>Déposer ou suivre mes demandes</p>
+                </div>
+                <div class="dashboard-card" onclick="showSection('cra')">
+                    <div class="dashboard-icon" style="background:#32dad7;">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Mes CRA</h3>
+                    <p>Remplir mon compte rendu d'activité</p>
+                </div>
+                <div class="dashboard-card" onclick="showSection('payrolls')">
+                    <div class="dashboard-icon" style="background:#32dad7;">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3>Fiches de paie</h3>
+                    <p>Consulter mes bulletins de salaire</p>
+                </div>
+                <div class="dashboard-card" onclick="showSection('documents')">
+                    <div class="dashboard-icon" style="background:#32dad7;">
+                        <i class="fas fa-folder-open"></i>
+                    </div>
+                    <h3>Mes documents</h3>
+                    <p>Documents reçus &amp; justificatifs</p>
+                </div>
+            </div>
+
+            <div class="quick-summary">
+                <h4><i class="fas fa-bolt"></i> Aperçu rapide</h4>
+                <div class="cards-grid">
+
+                    <div class="info-card">
+                        <div class="card-header">
+                            <i class="fas fa-calendar-check"></i>
+                            <h3>Dernières demandes de congés</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul id="recentLeaves" class="info-list"></ul>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="card-header">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>CRA récents</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul id="recentCRA" class="info-list"></ul>
+                        </div>
+                    </div>
+
+                    <div class="info-card full-width">
+                        <div class="card-header">
+                            <i class="fas fa-id-card"></i>
+                            <h3>Informations personnelles</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="profile-info">
+                                <div class="profile-item">
+                                    <span class="profile-label">Nom :</span>
+                                    <span id="profileName" class="profile-value"></span>
+                                </div>
+                                <div class="profile-item">
+                                    <span class="profile-label">Poste :</span>
+                                    <span id="profilePoste" class="profile-value"></span>
+                                </div>
+                                <div class="profile-item">
+                                    <span class="profile-label">ID Employé :</span>
+                                    <span id="profileId" class="profile-value"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- =============================================
+             SECTION MES CONGÉS (liste)
+        ============================================= -->
+        <div id="leaves-section" class="content-section">
+            <div class="section-header-bar">
+                <h2><i class="fas fa-calendar-check"></i> Mes demandes de congés</h2>
+                <button class="btn-primary" onclick="showSection('leave-form')">
+                    <i class="fas fa-plus"></i> Nouvelle demande
+                </button>
+            </div>
+
+            <div class="glass-panel">
+                <div style="display:flex; gap:12px; margin-bottom:20px; flex-wrap:wrap;">
+                    <select id="leavesHistoryMonth" onchange="loadEmployeeLeaves()" class="filter-select">
+                        <option value="all">Tous les mois</option>
+                        <option value="0">Janvier</option>
+                        <option value="1">Février</option>
+                        <option value="2">Mars</option>
+                        <option value="3">Avril</option>
+                        <option value="4">Mai</option>
+                        <option value="5">Juin</option>
+                        <option value="6">Juillet</option>
+                        <option value="7">Août</option>
+                        <option value="8">Septembre</option>
+                        <option value="9">Octobre</option>
+                        <option value="10">Novembre</option>
+                        <option value="11">Décembre</option>
+                    </select>
+                    <select id="leavesHistoryYear" onchange="loadEmployeeLeaves()" class="filter-select">
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2027">2027</option>
+                    </select>
+                </div>
+                <div id="myLeavesList" class="leaves-list-container"></div>
+                <ul id="leavesList" class="data-list"></ul>
+            </div>
+        </div>
+
+
+        <!-- =============================================
+             SECTION FORMULAIRE CONGÉ
+        ============================================= -->
+        <div id="leave-form-section" class="content-section">
+            <div class="section-header-bar">
+                <h2><i class="fas fa-calendar-plus"></i> Nouvelle demande de congé</h2>
+            </div>
+
+            <div class="glass-panel">
+                <form id="leaveRequestForm">
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-user"></i> Informations</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nom de l'employé :</label>
+                                <input type="text" id="leaveEmployeeName" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Référent(e)/Responsable :</label>
+                                <input type="text" id="leaveManager" placeholder="Nom du responsable" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Service :</label>
+                            <input type="text" id="leaveService" placeholder="Votre service" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-tag"></i> Type de congé</h3>
+                        <div class="leave-types">
+                            <label class="leave-type-option">
+                                <input type="radio" name="leaveType" value="Congé payé" required>
+                                <span>Congé payé</span>
+                            </label>
+                            <label class="leave-type-option">
+                                <input type="radio" name="leaveType" value="Congé sans solde">
+                                <span>Congé sans solde</span>
+                            </label>
+                            <label class="leave-type-option">
+                                <input type="radio" name="leaveType" value="RTT">
+                                <span>RTT</span>
+                            </label>
+                            <label class="leave-type-option">
+                                <input type="radio" name="leaveType" value="Congé pour évènement familial">
+                                <span>Congé pour évènement familial</span>
+                            </label>
+                            <label class="leave-type-option">
+                                <input type="radio" name="leaveType" value="Congé parental">
+                                <span>Congé parental</span>
+                            </label>
+                            <label class="leave-type-option">
+                                <input type="radio" name="leaveType" value="Autre">
+                                <span>Autre</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-clock"></i> Période</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Date de début :</label>
+                                <input type="date" id="leaveDateStart" required onchange="calculateLeaveDays()">
+                            </div>
+                            <div class="form-group">
+                                <label>Date de fin :</label>
+                                <input type="date" id="leaveDateEnd" required onchange="calculateLeaveDays()">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Nombre de jours :</label>
+                            <input type="number" id="leaveDays" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Motif :</label>
+                            <textarea id="leaveReason" rows="3" placeholder="Motif de votre demande..." required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-note">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>Vous devez soumettre vos demandes de congé (à l'exception des congés maladie) deux jours avant leur date effective.</p>
+                    </div>
+
+                    <div class="form-section signature-section">
+                        <h3><i class="fas fa-signature"></i> Signature de l'employé</h3>
+                        <div class="signature-canvas-container">
+                            <canvas id="employeeSignature" width="400" height="150"></canvas>
+                            <button type="button" class="btn-clear-signature" onclick="clearSignature('employeeSignature')">
+                                <i class="fas fa-trash"></i> Effacer
+                            </button>
+                        </div>
+                        <div class="form-group" style="margin-top:15px;">
+                            <label>Date :</label>
+                            <input type="date" id="leaveEmployeeDate" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="showSection('leaves')">
+                            <i class="fas fa-times"></i> Annuler
+                        </button>
+                        <button type="button" class="btn-preview" onclick="previewLeavePDF()">
+                            <i class="fas fa-eye"></i> Aperçu
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i> Soumettre la demande
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+
+        <!-- =============================================
+             SECTION MES CRA (liste)
+        ============================================= -->
+        <div id="cra-section" class="content-section">
+            <div class="section-header-bar">
+                <h2><i class="fas fa-chart-line"></i> Mes comptes rendus d'activité</h2>
+                <button class="btn-primary" onclick="showSection('cra-form')">
+                    <i class="fas fa-plus"></i> Nouveau CRA
+                </button>
+            </div>
+            <div class="glass-panel">
+                <ul id="craList" class="data-list"></ul>
+            </div>
+        </div>
+
+
+        <!-- =============================================
+             SECTION FORMULAIRE CRA
+        ============================================= -->
+        <div id="cra-form-section" class="content-section">
+            <div class="section-header-bar">
+                <h2><i class="fas fa-clipboard-list"></i> Rapport d'activité mensuel</h2>
+            </div>
+
+            <div class="glass-panel">
+                <div class="cra-form-container">
+
+                    <div class="cra-header-info">
+                        <div class="info-row">
+                            <div class="form-group">
+                                <label>Mois :</label>
+                                <select id="craMois" required onchange="updateCRACalendar()">
+                                    <option value="">Sélectionner...</option>
+                                    <option value="0">Janvier</option>
+                                    <option value="1">Février</option>
+                                    <option value="2">Mars</option>
+                                    <option value="3">Avril</option>
+                                    <option value="4">Mai</option>
+                                    <option value="5">Juin</option>
+                                    <option value="6">Juillet</option>
+                                    <option value="7">Août</option>
+                                    <option value="8">Septembre</option>
+                                    <option value="9">Octobre</option>
+                                    <option value="10">Novembre</option>
+                                    <option value="11">Décembre</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Année :</label>
+                                <select id="craAnnee" onchange="updateCRACalendar()">
+                                    <option value="2026">2026</option>
+                                    <option value="2027">2027</option>
+                                    <option value="2028">2028</option>
+                                    <option value="2029">2029</option>
+                                    <option value="2030">2030</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="info-row">
+                            <div class="form-group">
+                                <label>Société (client) :</label>
+                                <input type="text" id="craSociete" placeholder="Nom du client">
+                            </div>
+                            <div class="form-group">
+                                <label>Nom du projet :</label>
+                                <input type="text" id="craProjet" placeholder="Nom du projet">
+                            </div>
+                        </div>
+                        <div class="info-row">
+                            <div class="form-group">
+                                <label>Adresse :</label>
+                                <input type="text" id="craAdresse" placeholder="Adresse du client">
+                            </div>
+                            <div class="form-group">
+                                <label>Chef de projet :</label>
+                                <input type="text" id="craChefProjet" placeholder="Nom du chef de projet">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cra-calendar-section">
+                        <h3><i class="fas fa-calendar-alt"></i> Jours de présence — <span id="craCalendarTitle">Sélectionnez un mois et une année</span></h3>
+                        <div class="calendar-legend">
+                            <span class="legend-item"><span class="dot presence"></span> Présence</span>
+                            <span class="legend-item"><span class="dot maladie"></span> Maladie</span>
+                            <span class="legend-item"><span class="dot conges"></span> Congés</span>
+                            <span class="legend-item"><span class="dot weekend"></span> Week-end</span>
+                            <span class="legend-item"><span class="dot ferie"></span> Férié</span>
+                        </div>
+                        <div class="calendar-grid" id="craCalendar">
+                            <div class="calendar-placeholder">Veuillez sélectionner un mois et une année pour afficher le calendrier</div>
+                        </div>
+                        <div class="calendar-total">
+                            <strong>Total jours travaillés : <span id="craTotalJours">0</span></strong>
+                        </div>
+                    </div>
+
+                    <div class="cra-text-sections">
+                        <div class="form-group">
+                            <label>Missions réalisées :</label>
+                            <textarea id="craMissions" rows="4" placeholder="Décrivez les missions réalisées ce mois..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Problèmes rencontrés :</label>
+                            <textarea id="craProblemes" rows="3" placeholder="Décrivez les problèmes rencontrés..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Planning du mois suivant :</label>
+                            <textarea id="craPlanning" rows="3" placeholder="Décrivez le planning prévu..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="cra-actions">
+                        <button class="btn-primary" onclick="genererCRAPDF()">
+                            <i class="fas fa-file-pdf"></i> Générer &amp; Télécharger PDF
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- =============================================
+             SECTION FICHES DE PAIE
+        ============================================= -->
+        <div id="payrolls-section" class="content-section">
+            <div class="section-header-bar">
+                <h2><i class="fas fa-file-invoice-dollar"></i> Mes fiches de paie</h2>
+            </div>
+            <div class="glass-panel">
+                <ul id="payrollsList" class="data-list"></ul>
+            </div>
+        </div>
+
+
+        <!-- =============================================
+             SECTION DOCUMENTS
+        ============================================= -->
+        <div id="documents-section" class="content-section">
+            <div class="section-header-bar">
+                <h2><i class="fas fa-folder-open"></i> Mes documents</h2>
+            </div>
+
+            <div class="glass-panel" style="margin-bottom:20px;">
+                <div class="panel-sub-title">
+                    <i class="fas fa-inbox"></i> Documents reçus
+                </div>
+                <div id="receivedDocumentsList" class="documents-list"></div>
+            </div>
+
+            <div class="glass-panel">
+                <div class="panel-sub-title">
+                    <i class="fas fa-upload"></i> Déposer un justificatif
+                </div>
+                <div class="upload-zone" onclick="document.getElementById('justificatifFile').click()">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Cliquez ou glissez-déposez votre fichier ici</p>
+                    <span class="upload-hint">PDF, Images (max 10 Mo)</span>
+                    <input type="file" id="justificatifFile" accept=".pdf,.jpg,.jpeg,.png" style="display:none;" onchange="handleJustificatifUpload(this)">
+                </div>
+                <div id="justificatifPreview" class="selected-file-display" style="display:none; margin-top:15px; padding:15px; background:#e0f2fe; border-radius:8px;"></div>
+                <div class="form-group" style="margin-top:15px;">
+                    <label>Type de justificatif :</label>
+                    <select id="justificatifType" class="form-control">
+                        <option value="certificat_medical">Certificat médical</option>
+                        <option value="justificatif_conge">Justificatif de congé</option>
+                        <option value="facture">Facture / Note de frais</option>
+                        <option value="document_identite">Document d'identité</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+                <button class="btn-primary" onclick="submitJustificatif()" style="margin-top:15px; width:100%; justify-content:center;">
+                    <i class="fas fa-paper-plane"></i> Envoyer le justificatif
+                </button>
+            </div>
+        </div>
+
+
+        <!-- =============================================
+             SECTION MESSAGERIE
+        ============================================= -->
+        <div id="messages-section" class="content-section">
+            <div class="section-header-bar">
+                <h2><i class="fas fa-comments"></i> Messagerie</h2>
+            </div>
+            <div class="glass-panel" style="padding:0; overflow:hidden;">
+                <div class="chat-header">
+                    <i class="fas fa-headset"></i>
+                    <span class="chat-title">Conversation avec la RH</span>
+                </div>
+                <div id="employeeChatMessages" class="chat-messages"></div>
+                <div class="chat-input">
+                    <input type="text" id="employeeMessageInput" placeholder="Écrire un message..." onkeypress="handleEnterKey(event)">
+                    <button onclick="sendEmployeeMessage()" class="btn-send">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- =============================================
+             SECTION MON PROFIL
+        ============================================= -->
+        <div id="profile-section" class="content-section">
+            <div class="section-header-bar">
+                <h2><i class="fas fa-user-circle"></i> Mon profil</h2>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-avatar">
+                    <span id="avatarInitials"></span>
+                </div>
+                <div class="profile-details">
+                    <h3 id="profileFullName"></h3>
+                    <p id="profilePosition"></p>
+                    <div class="profile-meta">
+                        <span class="meta-item">
+                            <i class="fas fa-id-badge"></i>
+                            <span id="profileEmployeeId"></span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mode lecture -->
+            <div id="profileDisplay" class="cards-grid" style="margin-top:25px;">
+                <div class="info-card full-width">
+                    <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="display:flex; align-items:center; gap:10px;">
+                            <i class="fas fa-clipboard-list"></i>
+                            <h3>Informations personnelles</h3>
+                        </span>
+                        <button id="editProfileBtn" class="btn-primary" onclick="enableProfileEdit()" style="padding:8px 16px; font-size:13px;">
+                            <i class="fas fa-pen"></i> Modifier
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="profile-info">
+                            <div class="profile-item">
+                                <span class="profile-label">Nom complet :</span>
+                                <span id="profileDisplayName" class="profile-value"></span>
+                            </div>
+                            <div class="profile-item">
+                                <span class="profile-label">Email :</span>
+                                <span id="profileDisplayEmail" class="profile-value"></span>
+                            </div>
+                            <div class="profile-item">
+                                <span class="profile-label">Téléphone :</span>
+                                <span id="profileDisplayPhone" class="profile-value"></span>
+                            </div>
+                            <div class="profile-item">
+                                <span class="profile-label">Adresse :</span>
+                                <span id="profileDisplayAddress" class="profile-value"></span>
+                            </div>
+                            <div class="profile-item">
+                                <span class="profile-label">Poste :</span>
+                                <span id="profileDisplayPoste" class="profile-value"></span>
+                            </div>
+                            <div class="profile-item">
+                                <span class="profile-label">Département :</span>
+                                <span id="profileDisplayDept" class="profile-value"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mode édition -->
+            <div id="profileEditForm" class="cards-grid" style="margin-top:25px; display:none;">
+                <div class="info-card full-width">
+                    <div class="card-header">
+                        <i class="fas fa-pen"></i>
+                        <h3>Modifier mon profil</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="editProfileForm" onsubmit="event.preventDefault(); saveEmployeeProfile();">
+                            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px;">
+                                <div class="form-group">
+                                    <label style="display:block; margin-bottom:5px; font-weight:600; color:#666;">Nom complet *</label>
+                                    <input type="text" id="editName" required style="width:100%; padding:10px; border:2px solid #e9ecef; border-radius:8px; font-family:'Poppins', sans-serif;">
+                                </div>
+                                <div class="form-group">
+                                    <label style="display:block; margin-bottom:5px; font-weight:600; color:#666;">Email *</label>
+                                    <input type="email" id="editEmail" required style="width:100%; padding:10px; border:2px solid #e9ecef; border-radius:8px; font-family:'Poppins', sans-serif;">
+                                </div>
+                                <div class="form-group">
+                                    <label style="display:block; margin-bottom:5px; font-weight:600; color:#666;">Téléphone</label>
+                                    <input type="tel" id="editPhone" style="width:100%; padding:10px; border:2px solid #e9ecef; border-radius:8px; font-family:'Poppins', sans-serif;">
+                                </div>
+                                <div class="form-group">
+                                    <label style="display:block; margin-bottom:5px; font-weight:600; color:#666;">Adresse</label>
+                                    <input type="text" id="editAddress" style="width:100%; padding:10px; border:2px solid #e9ecef; border-radius:8px; font-family:'Poppins', sans-serif;">
+                                </div>
+                                <div class="form-group">
+                                    <label style="display:block; margin-bottom:5px; font-weight:600; color:#666;">Poste</label>
+                                    <input type="text" id="editPoste" style="width:100%; padding:10px; border:2px solid #e9ecef; border-radius:8px; font-family:'Poppins', sans-serif;">
+                                </div>
+                                <div class="form-group">
+                                    <label style="display:block; margin-bottom:5px; font-weight:600; color:#666;">Département</label>
+                                    <input type="text" id="editDept" style="width:100%; padding:10px; border:2px solid #e9ecef; border-radius:8px; font-family:'Poppins', sans-serif;">
+                                </div>
+                            </div>
+
+                            <div style="margin-top:30px; padding-top:20px; border-top:2px solid #e9ecef;">
+                                <h4 style="margin-bottom:15px; color:var(--color-1); display:flex; align-items:center; gap:8px;">
+                                    <i class="fas fa-lock"></i> Changer le mot de passe (optionnel)
+                                </h4>
+                                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px;">
+                                    <div class="form-group">
+                                        <label style="display:block; margin-bottom:5px; font-weight:600; color:#666;">Mot de passe actuel</label>
+                                        <input type="password" id="editCurrentPassword" style="width:100%; padding:10px; border:2px solid #e9ecef; border-radius:8px; font-family:'Poppins', sans-serif;">
+                                    </div>
+                                    <div class="form-group">
+                                        <label style="display:block; margin-bottom:5px; font-weight:600; color:#666;">Nouveau mot de passe</label>
+                                        <input type="password" id="editNewPassword" style="width:100%; padding:10px; border:2px solid #e9ecef; border-radius:8px; font-family:'Poppins', sans-serif;">
+                                    </div>
+                                    <div class="form-group">
+                                        <label style="display:block; margin-bottom:5px; font-weight:600; color:#666;">Confirmer le nouveau mot de passe</label>
+                                        <input type="password" id="editConfirmPassword" style="width:100%; padding:10px; border:2px solid #e9ecef; border-radius:8px; font-family:'Poppins', sans-serif;">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="margin-top:30px; display:flex; gap:15px; justify-content:flex-end;">
+                                <button type="button" class="btn-secondary" onclick="cancelProfileEdit()" style="padding:12px 24px; background:#6c757d; color:white; border:none; border-radius:8px; cursor:pointer; font-family:'Poppins', sans-serif; display:flex; align-items:center; gap:8px;">
+                                    <i class="fas fa-times"></i> Annuler
+                                </button>
+                                <button type="submit" class="btn-primary" style="padding:12px 24px;">
+                                    <i class="fas fa-save"></i> Enregistrer les modifications
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /container -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="employee.js"></script>
+</body>
+</html>

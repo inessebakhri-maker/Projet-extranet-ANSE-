@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des CRA - Admin RH</title>
+    <link rel="stylesheet" href="adminCRA.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<base target="_blank">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📊 Gestion des Comptes Rendus d'Activité</h1>
+            <div class="user-info">
+                <span id="adminName"></span>
+                <button onclick="logout()" class="btn-logout">Déconnexion</button>
+            </div>
+        </header>
+
+        <!-- Filtres -->
+        <div class="filters">
+            <div class="filter-group">
+                <label>Employé :</label>
+                <select id="filterEmployee" onchange="loadCRAList()">
+                    <option value="all">Tous les employés</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Mois :</label>
+                <select id="filterMois" onchange="loadCRAList()">
+                    <option value="all">Tous les mois</option>
+                    <option value="Janvier">Janvier</option>
+                    <option value="Février">Février</option>
+                    <option value="Mars">Mars</option>
+                    <option value="Avril">Avril</option>
+                    <option value="Mai">Mai</option>
+                    <option value="Juin">Juin</option>
+                    <option value="Juillet">Juillet</option>
+                    <option value="Août">Août</option>
+                    <option value="Septembre">Septembre</option>
+                    <option value="Octobre">Octobre</option>
+                    <option value="Novembre">Novembre</option>
+                    <option value="Décembre">Décembre</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Liste des CRA -->
+        <div class="cra-list" id="craList">
+            <div class="empty-state">Aucun CRA soumis pour le moment</div>
+        </div>
+    </div>
+
+    <!-- Modal Visualisation -->
+    <div id="viewModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2>Visualisation du CRA</h2>
+                <span class="close-modal" onclick="closeViewModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <iframe id="pdfViewer" style="width: 100%; height: 600px; border: none;"></iframe>
+            </div>
+            <div class="modal-footer">
+                <button onclick="closeViewModal()" class="btn-secondary">Fermer</button>
+                <button onclick="downloadCurrentCRA()" class="btn-primary">📥 Télécharger PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="adminCRA.js"></script>
+</body>
+</html>

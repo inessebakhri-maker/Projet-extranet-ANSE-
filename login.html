@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intra ANSE - Connexion</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="login.css">
+<base target="_blank">
+</head>
+<body>
+    <div class="wrapper">
+        <div class="header-form">
+            <!-- Logo ANSE Technology -->
+            <div class="logo-container">
+                <img src="cropped-unnamed-1.png" alt="ANSE Technology" class="logo-header">
+                </div>
+            <div class="titres">
+                <div class="titres-connexion">Connexion</div>
+            </div>
+        </div>
+
+        <form id="loginForm" class="form-connexion" autocomplete="off">
+            <!-- Message d'erreur (caché par défaut) -->
+            <div id="errorMessage" class="error-box">
+                <i class='bx bx-error-circle'></i>
+                <span>Email ou mot de passe incorrect</span>
+            </div>
+
+            <!-- Champ Email -->
+            <div class="input-box">
+                <label for="email" class="input-label">Email</label>
+                <input type="email" class="input-champ" id="email" placeholder="Entrez votre email" required>
+                <i class='bx bx-envelope icon'></i>
+            </div>
+
+            <!-- Champ Mot de passe -->
+            <div class="input-box">
+                <label for="password" class="input-label">Mot de passe</label>
+                <input type="password" class="input-champ" id="password" placeholder="Entrez votre mot de passe" required>
+                <i class='bx bx-key icon'></i>
+            </div>
+
+            <div class="cases-form">
+                <div class="case-1">
+                    <input type="checkbox" id="remember">
+                    <label for="remember">Se souvenir de moi</label>
+                </div>
+                <div class="case-2">
+                    <a href="#">Mot de passe oublié ?</a>
+                </div>
+            </div>
+
+            <div class="input-box">
+                <button type="submit" class="button" id="seConnecter">
+                    Se connecter <i class='bx bx-arrow-in-right-square-half'></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

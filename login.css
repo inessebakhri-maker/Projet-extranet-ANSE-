@@ -1,0 +1,309 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+    --color-1: #24638c; 
+    --color-2: #32dad7;
+    --background-color: #EFEFEF;
+    --shadow-color: rgba(0,0,0,0.1);
+    --white: #FFF; 
+    --black: #000;
+    --input-border-color: #c9d7f2;  
+    --transition-3s: 0.3s;
+    --error-color: #ef4444;
+    --error-bg: #fef2f2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: var(--black);
+    transition: var(--transition-3s);
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: var(--background-color);
+}
+
+.wrapper {
+    position: relative;
+    width: 430px;
+    height: 540px;
+    background-color: var(--white);
+    border-radius: 15px;
+    padding: 120px 32px 64px;
+    border: 1px solid var(--input-border-color);
+    box-shadow: 0 8px 15px var(--shadow-color);
+    transition: var(--transition-3s);
+}
+
+.header-form {
+    position: absolute; 
+    top: 0; 
+    left: 50%; 
+    transform: translateX(-50%);
+    display: flex; 
+    align-items: center;
+    justify-content: center;
+    width: 180px;
+    height: 70px;
+    background-color: var(--color-1);
+    border-radius: 0 0 20px 20px;
+}
+
+.header-form::before, .header-form::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 30px;
+    height: 30px;
+}
+
+.header-form::before {
+    left: -30px; 
+    border-top-right-radius: 50%;
+    box-shadow: 15px 0 0 var(--color-1);
+}
+
+.header-form::after {
+    right: -30px; 
+    border-top-left-radius: 50%;
+    box-shadow: -15px 0 0 var(--color-1);
+}
+
+.titres {
+    position: relative;
+}
+
+.titres-connexion {
+    position: absolute; 
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--white);
+    font-size: 24px;
+    font-weight: 600;
+    transition: var(--transition-3s);
+}
+
+.form-connexion {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    transition: var(--transition-3s);
+}
+
+/* ==========================================
+   MESSAGE D'ERREUR ESTHÉTIQUE
+   ========================================== */
+
+.error-box {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    background: var(--error-bg);
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    animation: slideDown 0.3s ease, shake 0.5s ease;
+}
+
+.error-box.show {
+    display: flex;
+}
+
+.error-box i {
+    font-size: 20px;
+    color: var(--error-color);
+}
+
+.error-box span {
+    color: var(--error-color);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+/* Effet d'erreur sur les champs */
+.input-box.error .input-champ {
+    border-color: var(--error-color);
+    background-color: var(--error-bg);
+    animation: shake 0.5s ease;
+}
+
+.input-box.error .input-label {
+    color: var(--error-color);
+}
+
+.input-box.error .icon {
+    color: var(--error-color);
+}
+
+/* ==========================================
+   RESTE DU CSS (inchangé)
+   ========================================== */
+
+.input-box {
+    position: relative; 
+    display: flex; 
+    flex-direction: column;
+    margin: 20px 0;
+}
+
+.input-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-1);
+    margin-bottom: 8px;
+    padding-left: 5px;
+    transition: var(--transition-3s);
+}
+
+.input-champ {
+    width: 100%;
+    height: 55px;
+    font-size: 16px;
+    background: transparent;
+    color: var(--black); 
+    padding: 0 20px;
+    border: 2px solid var(--input-border-color); 
+    border-radius: 30px;
+    outline: none;
+    transition: var(--transition-3s);
+}
+
+.input-champ:focus { 
+    border-color: var(--color-1);
+    box-shadow: 0 0 0 3px rgba(36, 99, 140, 0.1);
+}
+
+.input-champ::placeholder {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.label {
+    display: none;
+}
+
+.icon {
+    position: absolute; 
+    bottom: 17px; 
+    right: 25px;
+    font-size: 20px; 
+    color: var(--color-2);
+    transition: var(--transition-3s);
+}
+
+.cases-form {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    margin: 20px 0;
+}
+
+.case-1 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.case-1 input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--color-1);
+    cursor: pointer;
+}
+
+.case-1 label {
+    cursor: pointer;
+    color: var(--black);
+    font-size: 13px;
+}
+
+.case-2 a {
+    color: var(--color-1);
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.case-2 a:hover {
+    color: var(--color-2);
+}
+
+.button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 50px;
+    background-color: var(--color-1);
+    color: var(--white); 
+    font-size: 16px;
+    font-weight: 500;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: var(--transition-3s);
+    margin-top: 15px;
+}
+
+.button:hover {
+    background-color: var(--color-2);
+    gap: 15px;
+}
+
+.button i {
+    font-size: 20px;
+}
+.logo-container {
+    position: absolute;
+    top: -90px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+.logo-header {
+    height: 40px;
+    width: auto;
+    display: block;
+}
